@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Personagens da API Rick and Morty</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Personagens de Rick and Morty</h1>
+    
+    <ul id="character-list">
+        <li>Carregando dados da API...</li>
+    </ul>
+
+    <script>
+        const API_URL = "https://rickandmortyapi.com/api/character";
+        
+        const listElement = document.getElementById('character-list');
+
+        async function fetchAndRenderCharacters() {
+            try {
+                listElement.innerHTML = '';
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error(`Erro HTTP: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                const characters = data.results;
+
+                characters.forEach(character => {
+                    const li = document.createElement('li');
+                    
+                    li.textContent = `${character.name}, ${character.species}`;
+                    
+                    listElement.appendChild(li);
+                });
+
+            } catch (error) {
+                console.error("Houve um erro ao buscar os dados:", error);
+                listElement.innerHTML = '<li> Erro ao carregar os personagens. Verifique a conexão ou o console para detalhes.</li>';
+            }
+        }
+
+        fetchAndRenderCharacters();
+    </script>
+
+</body>
+</html>
